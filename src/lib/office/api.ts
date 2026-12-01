@@ -294,6 +294,12 @@ export const submitPublicEnquiry = createServerFn({ method: "POST" })
       intent: desk ? "support" : "enquiry",
     });
     const snapshot = await readSnapshot();
+    try {
+      const { intakeEnquiry } = await import("@/lib/desk/events");
+      await intakeEnquiry({ name, email, channel: "form", message, subject });
+    } catch {
+      // The v1 record is already on file; the desk can be retried from the inbox.
+    }
     if (!snapshot.company.halted) {
       try {
         await processWebsiteEnquiry({ inboundId: id, name, message, desk, matter });
@@ -349,6 +355,17 @@ export const submitPaymentNotice = createServerFn({ method: "POST" })
       amount: str(data.amount, 100),
     });
     if (!filed.ok) return filed;
+    try {
+      const { recordPaymentClaim } = await import("@/lib/desk/events");
+      await recordPaymentClaim({
+        name: str(data.name, 400),
+        email,
+        reference: str(data.reference, 400),
+        amount: str(data.amount, 100),
+      });
+    } catch {
+      // The claim is already on file with the v1 notice path.
+    }
     try {
       const { parsePaymentNotice } = await import("./payment-notice");
       const parsed = parsePaymentNotice({

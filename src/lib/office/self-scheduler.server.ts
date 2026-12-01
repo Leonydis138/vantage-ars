@@ -134,6 +134,13 @@ async function fire(state: Runtime): Promise<void> {
       state.lastRunAt = new Date().toISOString();
       state.lastDetail = outcome.result?.detail ?? outcome.reason;
       state.lastError = outcome.result?.ok ? null : outcome.reason;
+      try {
+        // The v2 desk queue shares this heartbeat as its fallback runner.
+        const { runDeskTick } = await import("@/lib/desk/events");
+        await runDeskTick();
+      } catch {
+        // A desk failure must not break the v1 scheduler tick.
+      }
     } else {
       // Losing the lease is normal on a multi-instance deploy, not an error.
       state.lastDetail = outcome.reason;

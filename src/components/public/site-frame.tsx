@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { WatchtowerMark } from "@/components/brand/mark";
 import { PUBLIC_EMAIL } from "@/lib/office/company";
+import { ATTRIBUTION } from "@/lib/desk/brand";
 import { formatNowClock } from "@/lib/office/money";
 import { LiveField } from "@/components/public/live-field";
 import { GlobeIcon, NoTiesIcon, QuoteIcon, SignalBars } from "@/components/public/motion-icons";
@@ -463,10 +464,15 @@ export function PublicFrame({ children }: { children: ReactNode }) {
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-4 text-[11px] text-subtle sm:px-6">
             {/* The year only ever differs across a New Year boundary; suppress
                 rather than blank it for a year to avoid a visible gap. */}
-            <p suppressHydrationWarning>
-              © {new Date().getFullYear()} Vantage-ARS. Quoted work and monthly managed plans — no
-              uptime promise, no contractual service level.
-            </p>
+            <div>
+              <p suppressHydrationWarning>
+                © {new Date().getFullYear()} Vantage-ARS. Quoted work and monthly managed plans — no
+                uptime promise, no contractual service level.
+              </p>
+              <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em]">
+                {ATTRIBUTION}
+              </p>
+            </div>
             <p className="flex items-center gap-3 font-mono">
               <span>
                 {zarAmount("remote-support")}/hr remote · {zarAmount("onsite-support")}/hr on-site ·

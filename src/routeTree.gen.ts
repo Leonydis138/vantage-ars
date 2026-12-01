@@ -31,6 +31,7 @@ import { Route as ApiHealthRouteImport } from './routes/api/health'
 import { Route as ApiSiteSignalRouteImport } from './routes/api/site-signal'
 import { Route as GuidesSlugRouteImport } from './routes/guides.$slug'
 import { Route as OfficeIndexRouteImport } from './routes/office/index'
+import { Route as OfficeAgentsRouteImport } from './routes/office/agents'
 import { Route as OfficeApprovalsRouteImport } from './routes/office/approvals'
 import { Route as OfficeAuditRouteImport } from './routes/office/audit'
 import { Route as OfficeBriefsRouteImport } from './routes/office/briefs'
@@ -39,12 +40,17 @@ import { Route as OfficeChatRouteImport } from './routes/office/chat'
 import { Route as OfficeConstitutionRouteImport } from './routes/office/constitution'
 import { Route as OfficeCustomersRouteImport } from './routes/office/customers'
 import { Route as OfficeDelegationsRouteImport } from './routes/office/delegations'
+import { Route as OfficeDepositsRouteImport } from './routes/office/deposits'
+import { Route as OfficeDeskRouteImport } from './routes/office/desk'
 import { Route as OfficeFloorRouteImport } from './routes/office/floor'
 import { Route as OfficeGovernanceRouteImport } from './routes/office/governance'
 import { Route as OfficeInboxRouteImport } from './routes/office/inbox'
+import { Route as OfficeKnowledgeRouteImport } from './routes/office/knowledge'
 import { Route as OfficeLedgerRouteImport } from './routes/office/ledger'
 import { Route as OfficeMarketingRouteImport } from './routes/office/marketing'
 import { Route as OfficeMetricsRouteImport } from './routes/office/metrics'
+import { Route as OfficePolicyRouteImport } from './routes/office/policy'
+import { Route as OfficeReportsRouteImport } from './routes/office/reports'
 import { Route as OfficeRevenueRouteImport } from './routes/office/revenue'
 import { Route as OfficeSalesRouteImport } from './routes/office/sales'
 import { Route as OfficeServiceRouteImport } from './routes/office/service'
@@ -52,11 +58,15 @@ import { Route as OfficeTechnicalRouteImport } from './routes/office/technical'
 import { Route as QTokenRouteImport } from './routes/q.$token'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
+import { Route as ToolsBackupReadinessRouteImport } from './routes/tools.backup-readiness'
 import { Route as ToolsEmailAuthRouteImport } from './routes/tools.email-auth'
 import { Route as ToolsNetworkPathRouteImport } from './routes/tools.network-path'
+import { Route as ToolsVoipReadinessRouteImport } from './routes/tools.voip-readiness'
 import { Route as ApiAiStatusRouteImport } from './routes/api/ai/status'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as ApiCronFloorRouteImport } from './routes/api/cron/floor'
+import { Route as ApiDeskTickRouteImport } from './routes/api/desk/tick'
+import { Route as ApiInboundDeskRouteImport } from './routes/api/inbound/desk'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -168,6 +178,11 @@ const OfficeIndexRoute = OfficeIndexRouteImport.update({
   path: '/',
   getParentRoute: () => OfficeRoute,
 } as any)
+const OfficeAgentsRoute = OfficeAgentsRouteImport.update({
+  id: '/agents',
+  path: '/agents',
+  getParentRoute: () => OfficeRoute,
+} as any)
 const OfficeApprovalsRoute = OfficeApprovalsRouteImport.update({
   id: '/approvals',
   path: '/approvals',
@@ -208,6 +223,16 @@ const OfficeDelegationsRoute = OfficeDelegationsRouteImport.update({
   path: '/delegations',
   getParentRoute: () => OfficeRoute,
 } as any)
+const OfficeDepositsRoute = OfficeDepositsRouteImport.update({
+  id: '/deposits',
+  path: '/deposits',
+  getParentRoute: () => OfficeRoute,
+} as any)
+const OfficeDeskRoute = OfficeDeskRouteImport.update({
+  id: '/desk',
+  path: '/desk',
+  getParentRoute: () => OfficeRoute,
+} as any)
 const OfficeFloorRoute = OfficeFloorRouteImport.update({
   id: '/floor',
   path: '/floor',
@@ -223,6 +248,11 @@ const OfficeInboxRoute = OfficeInboxRouteImport.update({
   path: '/inbox',
   getParentRoute: () => OfficeRoute,
 } as any)
+const OfficeKnowledgeRoute = OfficeKnowledgeRouteImport.update({
+  id: '/knowledge',
+  path: '/knowledge',
+  getParentRoute: () => OfficeRoute,
+} as any)
 const OfficeLedgerRoute = OfficeLedgerRouteImport.update({
   id: '/ledger',
   path: '/ledger',
@@ -236,6 +266,16 @@ const OfficeMarketingRoute = OfficeMarketingRouteImport.update({
 const OfficeMetricsRoute = OfficeMetricsRouteImport.update({
   id: '/metrics',
   path: '/metrics',
+  getParentRoute: () => OfficeRoute,
+} as any)
+const OfficePolicyRoute = OfficePolicyRouteImport.update({
+  id: '/policy',
+  path: '/policy',
+  getParentRoute: () => OfficeRoute,
+} as any)
+const OfficeReportsRoute = OfficeReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
   getParentRoute: () => OfficeRoute,
 } as any)
 const OfficeRevenueRoute = OfficeRevenueRouteImport.update({
@@ -273,6 +313,11 @@ const ServicesSlugRoute = ServicesSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => ServicesRoute,
 } as any)
+const ToolsBackupReadinessRoute = ToolsBackupReadinessRouteImport.update({
+  id: '/tools/backup-readiness',
+  path: '/tools/backup-readiness',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ToolsEmailAuthRoute = ToolsEmailAuthRouteImport.update({
   id: '/tools/email-auth',
   path: '/tools/email-auth',
@@ -281,6 +326,11 @@ const ToolsEmailAuthRoute = ToolsEmailAuthRouteImport.update({
 const ToolsNetworkPathRoute = ToolsNetworkPathRouteImport.update({
   id: '/tools/network-path',
   path: '/tools/network-path',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ToolsVoipReadinessRoute = ToolsVoipReadinessRouteImport.update({
+  id: '/tools/voip-readiness',
+  path: '/tools/voip-readiness',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAiStatusRoute = ApiAiStatusRouteImport.update({
@@ -296,6 +346,16 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
 const ApiCronFloorRoute = ApiCronFloorRouteImport.update({
   id: '/api/cron/floor',
   path: '/api/cron/floor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiDeskTickRoute = ApiDeskTickRouteImport.update({
+  id: '/api/desk/tick',
+  path: '/api/desk/tick',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiInboundDeskRoute = ApiInboundDeskRouteImport.update({
+  id: '/api/inbound/desk',
+  path: '/api/inbound/desk',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -321,6 +381,7 @@ export interface FileRoutesByFullPath {
   '/api/health': typeof ApiHealthRoute
   '/api/site-signal': typeof ApiSiteSignalRoute
   '/guides/$slug': typeof GuidesSlugRoute
+  '/office/agents': typeof OfficeAgentsRoute
   '/office/approvals': typeof OfficeApprovalsRoute
   '/office/audit': typeof OfficeAuditRoute
   '/office/briefs': typeof OfficeBriefsRoute
@@ -329,25 +390,34 @@ export interface FileRoutesByFullPath {
   '/office/constitution': typeof OfficeConstitutionRoute
   '/office/customers': typeof OfficeCustomersRoute
   '/office/delegations': typeof OfficeDelegationsRoute
+  '/office/deposits': typeof OfficeDepositsRoute
+  '/office/desk': typeof OfficeDeskRoute
   '/office/floor': typeof OfficeFloorRoute
   '/office/governance': typeof OfficeGovernanceRoute
   '/office/inbox': typeof OfficeInboxRoute
+  '/office/knowledge': typeof OfficeKnowledgeRoute
   '/office/ledger': typeof OfficeLedgerRoute
   '/office/marketing': typeof OfficeMarketingRoute
   '/office/metrics': typeof OfficeMetricsRoute
+  '/office/policy': typeof OfficePolicyRoute
+  '/office/reports': typeof OfficeReportsRoute
   '/office/revenue': typeof OfficeRevenueRoute
   '/office/sales': typeof OfficeSalesRoute
   '/office/service': typeof OfficeServiceRoute
   '/office/technical': typeof OfficeTechnicalRoute
   '/q/$token': typeof QTokenRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/tools/backup-readiness': typeof ToolsBackupReadinessRoute
   '/tools/email-auth': typeof ToolsEmailAuthRoute
   '/tools/network-path': typeof ToolsNetworkPathRoute
+  '/tools/voip-readiness': typeof ToolsVoipReadinessRoute
   '/office/': typeof OfficeIndexRoute
   '/services/': typeof ServicesIndexRoute
   '/api/ai/status': typeof ApiAiStatusRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/cron/floor': typeof ApiCronFloorRoute
+  '/api/desk/tick': typeof ApiDeskTickRoute
+  '/api/inbound/desk': typeof ApiInboundDeskRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -369,6 +439,7 @@ export interface FileRoutesByTo {
   '/api/health': typeof ApiHealthRoute
   '/api/site-signal': typeof ApiSiteSignalRoute
   '/guides/$slug': typeof GuidesSlugRoute
+  '/office/agents': typeof OfficeAgentsRoute
   '/office/approvals': typeof OfficeApprovalsRoute
   '/office/audit': typeof OfficeAuditRoute
   '/office/briefs': typeof OfficeBriefsRoute
@@ -377,25 +448,34 @@ export interface FileRoutesByTo {
   '/office/constitution': typeof OfficeConstitutionRoute
   '/office/customers': typeof OfficeCustomersRoute
   '/office/delegations': typeof OfficeDelegationsRoute
+  '/office/deposits': typeof OfficeDepositsRoute
+  '/office/desk': typeof OfficeDeskRoute
   '/office/floor': typeof OfficeFloorRoute
   '/office/governance': typeof OfficeGovernanceRoute
   '/office/inbox': typeof OfficeInboxRoute
+  '/office/knowledge': typeof OfficeKnowledgeRoute
   '/office/ledger': typeof OfficeLedgerRoute
   '/office/marketing': typeof OfficeMarketingRoute
   '/office/metrics': typeof OfficeMetricsRoute
+  '/office/policy': typeof OfficePolicyRoute
+  '/office/reports': typeof OfficeReportsRoute
   '/office/revenue': typeof OfficeRevenueRoute
   '/office/sales': typeof OfficeSalesRoute
   '/office/service': typeof OfficeServiceRoute
   '/office/technical': typeof OfficeTechnicalRoute
   '/q/$token': typeof QTokenRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/tools/backup-readiness': typeof ToolsBackupReadinessRoute
   '/tools/email-auth': typeof ToolsEmailAuthRoute
   '/tools/network-path': typeof ToolsNetworkPathRoute
+  '/tools/voip-readiness': typeof ToolsVoipReadinessRoute
   '/office': typeof OfficeIndexRoute
   '/services': typeof ServicesIndexRoute
   '/api/ai/status': typeof ApiAiStatusRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/cron/floor': typeof ApiCronFloorRoute
+  '/api/desk/tick': typeof ApiDeskTickRoute
+  '/api/inbound/desk': typeof ApiInboundDeskRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -420,6 +500,7 @@ export interface FileRoutesById {
   '/api/health': typeof ApiHealthRoute
   '/api/site-signal': typeof ApiSiteSignalRoute
   '/guides/$slug': typeof GuidesSlugRoute
+  '/office/agents': typeof OfficeAgentsRoute
   '/office/approvals': typeof OfficeApprovalsRoute
   '/office/audit': typeof OfficeAuditRoute
   '/office/briefs': typeof OfficeBriefsRoute
@@ -428,25 +509,34 @@ export interface FileRoutesById {
   '/office/constitution': typeof OfficeConstitutionRoute
   '/office/customers': typeof OfficeCustomersRoute
   '/office/delegations': typeof OfficeDelegationsRoute
+  '/office/deposits': typeof OfficeDepositsRoute
+  '/office/desk': typeof OfficeDeskRoute
   '/office/floor': typeof OfficeFloorRoute
   '/office/governance': typeof OfficeGovernanceRoute
   '/office/inbox': typeof OfficeInboxRoute
+  '/office/knowledge': typeof OfficeKnowledgeRoute
   '/office/ledger': typeof OfficeLedgerRoute
   '/office/marketing': typeof OfficeMarketingRoute
   '/office/metrics': typeof OfficeMetricsRoute
+  '/office/policy': typeof OfficePolicyRoute
+  '/office/reports': typeof OfficeReportsRoute
   '/office/revenue': typeof OfficeRevenueRoute
   '/office/sales': typeof OfficeSalesRoute
   '/office/service': typeof OfficeServiceRoute
   '/office/technical': typeof OfficeTechnicalRoute
   '/q/$token': typeof QTokenRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/tools/backup-readiness': typeof ToolsBackupReadinessRoute
   '/tools/email-auth': typeof ToolsEmailAuthRoute
   '/tools/network-path': typeof ToolsNetworkPathRoute
+  '/tools/voip-readiness': typeof ToolsVoipReadinessRoute
   '/office/': typeof OfficeIndexRoute
   '/services/': typeof ServicesIndexRoute
   '/api/ai/status': typeof ApiAiStatusRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/cron/floor': typeof ApiCronFloorRoute
+  '/api/desk/tick': typeof ApiDeskTickRoute
+  '/api/inbound/desk': typeof ApiInboundDeskRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -472,6 +562,7 @@ export interface FileRouteTypes {
     | '/api/health'
     | '/api/site-signal'
     | '/guides/$slug'
+    | '/office/agents'
     | '/office/approvals'
     | '/office/audit'
     | '/office/briefs'
@@ -480,25 +571,34 @@ export interface FileRouteTypes {
     | '/office/constitution'
     | '/office/customers'
     | '/office/delegations'
+    | '/office/deposits'
+    | '/office/desk'
     | '/office/floor'
     | '/office/governance'
     | '/office/inbox'
+    | '/office/knowledge'
     | '/office/ledger'
     | '/office/marketing'
     | '/office/metrics'
+    | '/office/policy'
+    | '/office/reports'
     | '/office/revenue'
     | '/office/sales'
     | '/office/service'
     | '/office/technical'
     | '/q/$token'
     | '/services/$slug'
+    | '/tools/backup-readiness'
     | '/tools/email-auth'
     | '/tools/network-path'
+    | '/tools/voip-readiness'
     | '/office/'
     | '/services/'
     | '/api/ai/status'
     | '/api/auth/$'
     | '/api/cron/floor'
+    | '/api/desk/tick'
+    | '/api/inbound/desk'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -520,6 +620,7 @@ export interface FileRouteTypes {
     | '/api/health'
     | '/api/site-signal'
     | '/guides/$slug'
+    | '/office/agents'
     | '/office/approvals'
     | '/office/audit'
     | '/office/briefs'
@@ -528,25 +629,34 @@ export interface FileRouteTypes {
     | '/office/constitution'
     | '/office/customers'
     | '/office/delegations'
+    | '/office/deposits'
+    | '/office/desk'
     | '/office/floor'
     | '/office/governance'
     | '/office/inbox'
+    | '/office/knowledge'
     | '/office/ledger'
     | '/office/marketing'
     | '/office/metrics'
+    | '/office/policy'
+    | '/office/reports'
     | '/office/revenue'
     | '/office/sales'
     | '/office/service'
     | '/office/technical'
     | '/q/$token'
     | '/services/$slug'
+    | '/tools/backup-readiness'
     | '/tools/email-auth'
     | '/tools/network-path'
+    | '/tools/voip-readiness'
     | '/office'
     | '/services'
     | '/api/ai/status'
     | '/api/auth/$'
     | '/api/cron/floor'
+    | '/api/desk/tick'
+    | '/api/inbound/desk'
   id:
     | '__root__'
     | '/'
@@ -570,6 +680,7 @@ export interface FileRouteTypes {
     | '/api/health'
     | '/api/site-signal'
     | '/guides/$slug'
+    | '/office/agents'
     | '/office/approvals'
     | '/office/audit'
     | '/office/briefs'
@@ -578,25 +689,34 @@ export interface FileRouteTypes {
     | '/office/constitution'
     | '/office/customers'
     | '/office/delegations'
+    | '/office/deposits'
+    | '/office/desk'
     | '/office/floor'
     | '/office/governance'
     | '/office/inbox'
+    | '/office/knowledge'
     | '/office/ledger'
     | '/office/marketing'
     | '/office/metrics'
+    | '/office/policy'
+    | '/office/reports'
     | '/office/revenue'
     | '/office/sales'
     | '/office/service'
     | '/office/technical'
     | '/q/$token'
     | '/services/$slug'
+    | '/tools/backup-readiness'
     | '/tools/email-auth'
     | '/tools/network-path'
+    | '/tools/voip-readiness'
     | '/office/'
     | '/services/'
     | '/api/ai/status'
     | '/api/auth/$'
     | '/api/cron/floor'
+    | '/api/desk/tick'
+    | '/api/inbound/desk'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -621,11 +741,15 @@ export interface RootRouteChildren {
   ApiHealthRoute: typeof ApiHealthRoute
   ApiSiteSignalRoute: typeof ApiSiteSignalRoute
   QTokenRoute: typeof QTokenRoute
+  ToolsBackupReadinessRoute: typeof ToolsBackupReadinessRoute
   ToolsEmailAuthRoute: typeof ToolsEmailAuthRoute
   ToolsNetworkPathRoute: typeof ToolsNetworkPathRoute
+  ToolsVoipReadinessRoute: typeof ToolsVoipReadinessRoute
   ApiAiStatusRoute: typeof ApiAiStatusRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiCronFloorRoute: typeof ApiCronFloorRoute
+  ApiDeskTickRoute: typeof ApiDeskTickRoute
+  ApiInboundDeskRoute: typeof ApiInboundDeskRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -784,6 +908,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OfficeIndexRouteImport
       parentRoute: typeof OfficeRoute
     }
+    '/office/agents': {
+      id: '/office/agents'
+      path: '/agents'
+      fullPath: '/office/agents'
+      preLoaderRoute: typeof OfficeAgentsRouteImport
+      parentRoute: typeof OfficeRoute
+    }
     '/office/approvals': {
       id: '/office/approvals'
       path: '/approvals'
@@ -840,6 +971,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OfficeDelegationsRouteImport
       parentRoute: typeof OfficeRoute
     }
+    '/office/deposits': {
+      id: '/office/deposits'
+      path: '/deposits'
+      fullPath: '/office/deposits'
+      preLoaderRoute: typeof OfficeDepositsRouteImport
+      parentRoute: typeof OfficeRoute
+    }
+    '/office/desk': {
+      id: '/office/desk'
+      path: '/desk'
+      fullPath: '/office/desk'
+      preLoaderRoute: typeof OfficeDeskRouteImport
+      parentRoute: typeof OfficeRoute
+    }
     '/office/floor': {
       id: '/office/floor'
       path: '/floor'
@@ -861,6 +1006,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OfficeInboxRouteImport
       parentRoute: typeof OfficeRoute
     }
+    '/office/knowledge': {
+      id: '/office/knowledge'
+      path: '/knowledge'
+      fullPath: '/office/knowledge'
+      preLoaderRoute: typeof OfficeKnowledgeRouteImport
+      parentRoute: typeof OfficeRoute
+    }
     '/office/ledger': {
       id: '/office/ledger'
       path: '/ledger'
@@ -880,6 +1032,20 @@ declare module '@tanstack/react-router' {
       path: '/metrics'
       fullPath: '/office/metrics'
       preLoaderRoute: typeof OfficeMetricsRouteImport
+      parentRoute: typeof OfficeRoute
+    }
+    '/office/policy': {
+      id: '/office/policy'
+      path: '/policy'
+      fullPath: '/office/policy'
+      preLoaderRoute: typeof OfficePolicyRouteImport
+      parentRoute: typeof OfficeRoute
+    }
+    '/office/reports': {
+      id: '/office/reports'
+      path: '/reports'
+      fullPath: '/office/reports'
+      preLoaderRoute: typeof OfficeReportsRouteImport
       parentRoute: typeof OfficeRoute
     }
     '/office/revenue': {
@@ -931,6 +1097,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesSlugRouteImport
       parentRoute: typeof ServicesRoute
     }
+    '/tools/backup-readiness': {
+      id: '/tools/backup-readiness'
+      path: '/tools/backup-readiness'
+      fullPath: '/tools/backup-readiness'
+      preLoaderRoute: typeof ToolsBackupReadinessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tools/email-auth': {
       id: '/tools/email-auth'
       path: '/tools/email-auth'
@@ -943,6 +1116,13 @@ declare module '@tanstack/react-router' {
       path: '/tools/network-path'
       fullPath: '/tools/network-path'
       preLoaderRoute: typeof ToolsNetworkPathRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tools/voip-readiness': {
+      id: '/tools/voip-readiness'
+      path: '/tools/voip-readiness'
+      fullPath: '/tools/voip-readiness'
+      preLoaderRoute: typeof ToolsVoipReadinessRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/ai/status': {
@@ -966,6 +1146,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiCronFloorRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/desk/tick': {
+      id: '/api/desk/tick'
+      path: '/api/desk/tick'
+      fullPath: '/api/desk/tick'
+      preLoaderRoute: typeof ApiDeskTickRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/inbound/desk': {
+      id: '/api/inbound/desk'
+      path: '/api/inbound/desk'
+      fullPath: '/api/inbound/desk'
+      preLoaderRoute: typeof ApiInboundDeskRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -981,6 +1175,7 @@ const GuidesRouteWithChildren =
   GuidesRoute._addFileChildren(GuidesRouteChildren)
 
 interface OfficeRouteChildren {
+  OfficeAgentsRoute: typeof OfficeAgentsRoute
   OfficeApprovalsRoute: typeof OfficeApprovalsRoute
   OfficeAuditRoute: typeof OfficeAuditRoute
   OfficeBriefsRoute: typeof OfficeBriefsRoute
@@ -989,12 +1184,17 @@ interface OfficeRouteChildren {
   OfficeConstitutionRoute: typeof OfficeConstitutionRoute
   OfficeCustomersRoute: typeof OfficeCustomersRoute
   OfficeDelegationsRoute: typeof OfficeDelegationsRoute
+  OfficeDepositsRoute: typeof OfficeDepositsRoute
+  OfficeDeskRoute: typeof OfficeDeskRoute
   OfficeFloorRoute: typeof OfficeFloorRoute
   OfficeGovernanceRoute: typeof OfficeGovernanceRoute
   OfficeInboxRoute: typeof OfficeInboxRoute
+  OfficeKnowledgeRoute: typeof OfficeKnowledgeRoute
   OfficeLedgerRoute: typeof OfficeLedgerRoute
   OfficeMarketingRoute: typeof OfficeMarketingRoute
   OfficeMetricsRoute: typeof OfficeMetricsRoute
+  OfficePolicyRoute: typeof OfficePolicyRoute
+  OfficeReportsRoute: typeof OfficeReportsRoute
   OfficeRevenueRoute: typeof OfficeRevenueRoute
   OfficeSalesRoute: typeof OfficeSalesRoute
   OfficeServiceRoute: typeof OfficeServiceRoute
@@ -1003,6 +1203,7 @@ interface OfficeRouteChildren {
 }
 
 const OfficeRouteChildren: OfficeRouteChildren = {
+  OfficeAgentsRoute: OfficeAgentsRoute,
   OfficeApprovalsRoute: OfficeApprovalsRoute,
   OfficeAuditRoute: OfficeAuditRoute,
   OfficeBriefsRoute: OfficeBriefsRoute,
@@ -1011,12 +1212,17 @@ const OfficeRouteChildren: OfficeRouteChildren = {
   OfficeConstitutionRoute: OfficeConstitutionRoute,
   OfficeCustomersRoute: OfficeCustomersRoute,
   OfficeDelegationsRoute: OfficeDelegationsRoute,
+  OfficeDepositsRoute: OfficeDepositsRoute,
+  OfficeDeskRoute: OfficeDeskRoute,
   OfficeFloorRoute: OfficeFloorRoute,
   OfficeGovernanceRoute: OfficeGovernanceRoute,
   OfficeInboxRoute: OfficeInboxRoute,
+  OfficeKnowledgeRoute: OfficeKnowledgeRoute,
   OfficeLedgerRoute: OfficeLedgerRoute,
   OfficeMarketingRoute: OfficeMarketingRoute,
   OfficeMetricsRoute: OfficeMetricsRoute,
+  OfficePolicyRoute: OfficePolicyRoute,
+  OfficeReportsRoute: OfficeReportsRoute,
   OfficeRevenueRoute: OfficeRevenueRoute,
   OfficeSalesRoute: OfficeSalesRoute,
   OfficeServiceRoute: OfficeServiceRoute,
@@ -1063,11 +1269,15 @@ const rootRouteChildren: RootRouteChildren = {
   ApiHealthRoute: ApiHealthRoute,
   ApiSiteSignalRoute: ApiSiteSignalRoute,
   QTokenRoute: QTokenRoute,
+  ToolsBackupReadinessRoute: ToolsBackupReadinessRoute,
   ToolsEmailAuthRoute: ToolsEmailAuthRoute,
   ToolsNetworkPathRoute: ToolsNetworkPathRoute,
+  ToolsVoipReadinessRoute: ToolsVoipReadinessRoute,
   ApiAiStatusRoute: ApiAiStatusRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiCronFloorRoute: ApiCronFloorRoute,
+  ApiDeskTickRoute: ApiDeskTickRoute,
+  ApiInboundDeskRoute: ApiInboundDeskRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -30,6 +30,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { haltOffice } from "@/lib/office/api";
 import { formatNowClock, formatZar } from "@/lib/office/format";
+import { ATTRIBUTION } from "@/lib/desk/brand";
 import type { OfficeSnapshot } from "@/lib/office/types";
 import { cn } from "@/lib/utils";
 import { UserButton } from "@/lib/auth/gates";
@@ -43,7 +44,13 @@ type AppShellProps = {
 type NavItem = { href: string; label: string; Icon: LucideIcon };
 
 const NAV_ITEMS: NavItem[] = [
-  { href: "/office", label: "Command", Icon: LayoutDashboard },
+  { href: "/office", label: "Today", Icon: LayoutDashboard },
+  { href: "/office/desk", label: "Pipeline", Icon: BriefcaseBusiness },
+  { href: "/office/deposits", label: "Deposits", Icon: FileCheck2 },
+  { href: "/office/knowledge", label: "Knowledge", Icon: Library },
+  { href: "/office/reports", label: "Reports", Icon: FileText },
+  { href: "/office/agents", label: "Agent runs", Icon: Bot },
+  { href: "/office/policy", label: "Policy", Icon: SlidersHorizontal },
   { href: "/office/approvals", label: "Approvals", Icon: ClipboardCheck },
   { href: "/office/floor", label: "Floor", Icon: Bot },
   { href: "/office/inbox", label: "Inbox", Icon: Inbox },
@@ -65,6 +72,7 @@ const NAV_ITEMS: NavItem[] = [
 ];
 
 const GOVERNANCE_HREFS = new Set([
+  "/office/policy",
   "/office/delegations",
   "/office/constitution",
   "/office/governance",
@@ -419,6 +427,9 @@ export function AppShell({ snapshot, children }: AppShellProps) {
             className="office-content relative min-h-[calc(100dvh-4rem)] px-4 py-6 sm:px-6 lg:px-8 xl:px-10"
           >
             <div className="mx-auto w-full max-w-[1600px]">{children}</div>
+            <footer className="mx-auto mt-12 w-full max-w-[1600px] border-t border-border/60 pt-4 pb-2 font-mono text-[10px] uppercase tracking-[0.16em] text-subtle">
+              {ATTRIBUTION}
+            </footer>
           </main>
         </div>
       </div>

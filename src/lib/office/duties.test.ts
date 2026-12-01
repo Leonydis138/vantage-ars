@@ -103,8 +103,13 @@ describe("duty registry", () => {
   });
 
   it("every agent has at least one duty, so nobody idles", () => {
+    // ORACLE, MIRROR and EVOLVE work through the v2 desk pipeline
+    // (src/lib/desk/agents.ts), which runs on desk events and the desk tick
+    // rather than the v1 duty planner. They are covered by their own runs.
+    const deskOnly = new Set(["oracle", "mirror", "evolve"]);
     const owned = new Set(ALL_DUTIES.map((duty) => DUTY_OWNER[duty]));
     for (const id of Object.keys(AGENT_BY_ID)) {
+      if (deskOnly.has(id)) continue;
       assert.equal(owned.has(id), true, `${id} has no autonomous duty`);
     }
   });

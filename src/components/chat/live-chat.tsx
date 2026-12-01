@@ -1,4 +1,4 @@
-import { useRouterState } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { MessageCircle, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -207,6 +207,12 @@ function ChatPanel() {
                 {error}
               </p>
             ) : null}
+            <Link
+              to="/support"
+              className="block text-[11px] text-subtle underline-offset-2 transition-colors hover:text-fg hover:underline"
+            >
+              Open an enquiry with your email so the desk can reply →
+            </Link>
           </form>
         </section>
       ) : (
